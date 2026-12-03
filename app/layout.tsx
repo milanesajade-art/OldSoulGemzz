@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./editorial.css";
 import { collections, ETSY_URL, FACEBOOK_URL, INSTAGRAM_URL, products, SITE_URL } from "./product-data";
 
 export const metadata: Metadata = {

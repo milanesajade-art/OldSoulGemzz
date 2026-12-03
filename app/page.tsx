@@ -5,11 +5,10 @@ import { trackEvent } from "./analytics-client";
 import { ETSY_URL, FACEBOOK_URL, INSTAGRAM_URL, products, collections } from "./product-data";
 import { rings } from "./sterling-silver/rings";
 
-const featuredRings = rings.filter(ring => ring.studioDetail);
+import { Masthead, StudioFooter, RingCards } from "./editorial";
 
 export default function Home() {
   const [filter, setFilter] = useState("All Pieces");
-  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const legacyId = new URLSearchParams(location.search).get("product");
     if (products.some(product => product.id === legacyId)) {
@@ -23,37 +22,22 @@ export default function Home() {
   return (
     <main id="top">
       <a className="skip-link" href="#shop">Skip to shop</a>
-      <header className="site-header">
-        <a className="brand" href="#top" onClick={() => setMenuOpen(false)} aria-label="Old Soul Gem home">
-          <img className="brand-avatar" src="/old-soul-gem-storefront-logo.png" alt="" />
-          <span><strong>Old Soul Gem</strong><small>Jewelry with history, character, and soul.</small></span>
-        </a>
-        <nav className={menuOpen ? "primary-nav is-open" : "primary-nav"} aria-label="Main navigation">
-          <a href="#shop" onClick={() => setMenuOpen(false)}>Shop</a>
-          <a href="/sterling-silver">925 Sterling Silver</a>
-          <a href="#story" onClick={() => setMenuOpen(false)}>Our Story</a>
-          <a href="#connect" onClick={() => setMenuOpen(false)}>Connect</a>
-        </nav>
-        <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>{menuOpen ? "Close" : "Menu"}</button>
-      </header>
-
-      <section className="salon-hero">
-        <div className="salon-intro">
-          <p className="salon-kicker">Alejandra’s jewelry studio · San Antonio</p>
-          <h1>The Green Oval<br/><em>Halo Ring</em></h1>
-          <p>A deep green oval, framed by clear stones that sweep around the band. Come take a closer look.</p>
-          <div className="salon-actions"><a className="button" href="/sterling-silver/green-oval">Explore the ring</a><a className="text-link" href="/collections/wearable-intention">Shop handmade jewelry</a></div>
-        </div>
-        <a className="salon-portrait" href="/sterling-silver/green-oval" aria-label="View the Green Oval Halo Ring">
-          <img src="/sterling-silver/green-oval-close-up.webp" width="1254" height="1254" fetchPriority="high" alt="Oval green ring with sweeping clear accents on black velvet"/>
-        </a>
-      </section>
-
-      <section className="silver-feature" aria-labelledby="featured-rings">
-        <div className="section-heading"><h2 id="featured-rings">New in sterling silver</h2><a href="/sterling-silver" className="text-link">Shop all silver rings</a></div>
-        <div className="featured-rings">{featuredRings.map(ring => <a key={ring.id} href={`/sterling-silver/${ring.id}`}><img src={`/sterling-silver/${ring.id}-close-up.webp`} width="1254" height="1254" alt="" loading="lazy"/><div className="featured-caption"><h3>{ring.name}</h3><p>{ring.detail}</p></div></a>)}</div>
-      </section>
-
+      <Masthead/>
+      <div className="edit-wrap">
+        <section className="edit-hero">
+          <div><p className="overline">The Old Soul Collection</p><h1>Made with intention.<br/>Found with soul.</h1><p>Jewelry with history, character and soul.<br/>Discover pieces that feel uniquely yours.</p><a className="edit-cta" href="#discover">Explore the collection</a></div>
+          <a className="framed hero-photo" href="/sterling-silver/green-oval"><img src="/sterling-silver/green-oval-close-up.webp" alt="Green Oval Halo Ring on black velvet" fetchPriority="high"/></a>
+        </section>
+        <section id="discover" className="edit-section"><p className="overline">Discover our collections</p><h2>Find what calls to you.</h2><div className="edit-collections">
+          {[
+            ["925 Sterling Silver", "/sterling-silver", "/sterling-silver/iridescent-hearts-close-up.webp"],
+            ["Crystal & Reiki Jewelry", "/collections/wearable-intention", products.find(p => p.id === "reiki-charm-bracelet")!.image],
+            ["Vintage Finds", "/collections/vintage-finds", products.find(p => p.id === "vintage-crystal-rings")!.image]
+          ].map(([name,href,image]) => <a href={href} key={href}><div className="framed"><img src={image} alt="" loading="lazy"/></div><h3>{name}</h3><span className="card-link">Explore collection</span></a>)}
+        </div></section>
+        <section className="edit-section"><p className="overline">The silver edit</p><h2>Details worth discovering.</h2><RingCards items={rings.slice(0,4)}/></section>
+        <aside className="maker-invite"><div><p className="overline">The art of Old Soul Gem</p><h2>Every piece has a story.</h2><p>Handmade and thoughtfully curated by Alejandra in San Antonio.</p></div><a className="edit-cta" href="#story">Meet the maker</a></aside>
+      </div>
       <section className="shop-section" id="shop">
         <div className="section-heading"><div><p className="eyebrow">The current collection</p><h2>From the Etsy shop</h2></div><p>Explore crystal jewelry, vintage finds, and handmade objects from the Old Soul Gem Etsy collection.</p></div>
         <div className="filters" aria-label="Filter products">
@@ -83,7 +67,7 @@ export default function Home() {
 
       <section className="connect-section" id="connect"><div><p className="eyebrow">Find Old Soul Gem everywhere</p><h2>Visit the studio online.</h2><p>See works in progress and rough-stone arrivals on Instagram, join the conversation on Facebook, and browse the established Etsy shop with 5-star customer reviews.</p><div className="social-proof"><span>San Antonio maker</span><span>Established Etsy shop</span><span>5-star customer reviews</span></div></div><div className="social-links"><a href={`${INSTAGRAM_URL}?utm_source=oldsoulgem.com&utm_medium=website&utm_campaign=social_hub`} target="_blank" rel="noreferrer" onClick={() => trackEvent("outbound_click", { path: "/outbound/instagram" })}><span><b>Instagram</b><small>@old.soul.gem · process, new work & Reels</small></span><i>↗</i></a><a href={`${FACEBOOK_URL}?utm_source=oldsoulgem.com&utm_medium=website&utm_campaign=social_hub`} target="_blank" rel="noreferrer" onClick={() => trackEvent("outbound_click", { path: "/outbound/facebook" })}><span><b>Facebook</b><small>Old Soul Gem · updates & community</small></span><i>↗</i></a><a href={`${ETSY_URL}?utm_source=oldsoulgem.com&utm_medium=website&utm_campaign=etsy_shop`} target="_blank" rel="noreferrer" onClick={() => trackEvent("outbound_click", { path: "/outbound/etsy" })}><span><b>Etsy</b><small>OldSoulGemGND · established shop & reviews</small></span><i>↗</i></a></div></section>
 
-      <footer><div className="brand"><img className="brand-avatar" src="/old-soul-gem-storefront-logo.png" alt=""/><span><strong>Old Soul Gem</strong><small>San Antonio, Texas</small></span></div><div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a><a href={FACEBOOK_URL} target="_blank" rel="noreferrer">Facebook</a><a href={ETSY_URL} target="_blank" rel="noreferrer">Etsy</a></div><span>© 2026 Old Soul Gem</span></footer>
+      <StudioFooter/>
 
     </main>
   );

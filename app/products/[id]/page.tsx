@@ -1,3 +1,4 @@
+import { Masthead, StudioFooter } from "../../editorial";
 import { PageVisit, ShopAction } from "../../shop-actions";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -70,10 +71,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <main className="product-page">
       <PageVisit id={product.id} name={product.name}/>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <header className="product-page-header">
-        <Link className="product-brand" href="/" aria-label="Old Soul Gem home"><img src="/old-soul-gem-storefront-logo.png" alt=""/><span><strong>Old Soul Gem</strong><small>Handmade & curated in San Antonio</small></span></Link>
-        <nav aria-label="Product navigation"><Link href="/#shop">Shop collection</Link><Link href="/#story">Our story</Link><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a></nav>
-      </header>
+      <Masthead/>
 
       <div className="product-breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/#shop">{product.collection}</Link><span>/</span><span>{product.name}</span></div>
 
@@ -93,7 +91,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       </article>
 
       <section className="product-page-related"><p className="eyebrow">Continue discovering</p><h2>More pieces with soul.</h2><div>{products.filter((item) => item.id !== product.id).slice(0, 3).map((item) => <Link href={`/products/${item.id}`} key={item.id}><img src={item.image} alt={item.alt} loading="lazy"/><span>{item.collection}</span><strong>{item.name}</strong></Link>)}</div></section>
-      <footer className="product-page-footer"><Link className="product-brand is-footer" href="/"><img src="/old-soul-gem-storefront-logo.png" alt=""/><span><strong>Old Soul Gem</strong><small>San Antonio, Texas</small></span></Link><p>Handmade, curated, and sold with soul in San Antonio, Texas.</p><Link href="/#shop">Shop all pieces</Link></footer>
-    </main>
+      
+    <StudioFooter/></main>
   );
 }

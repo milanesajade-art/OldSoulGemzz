@@ -1,3 +1,4 @@
+import { Masthead, StudioFooter } from "../../editorial";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,10 +92,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   return (
     <main className="collection-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <header className="collection-header">
-        <Link className="product-brand" href="/" aria-label="Old Soul Gem home"><img src="/old-soul-gem-storefront-logo.png" alt=""/><span><strong>Old Soul Gem</strong><small>Handmade &amp; curated in San Antonio</small></span></Link>
-        <nav aria-label="Collection navigation"><Link href="/#shop">Shop all</Link><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a></nav>
-      </header>
+      <Masthead/>
 
       <section className="collection-hero">
         <p className="eyebrow">{page.eyebrow}</p>
@@ -119,6 +117,6 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
         <p>{page.description} </p>
         <Link className="text-link" href="/#story">Meet the maker</Link>
       </section>
-    </main>
+    <StudioFooter/></main>
   );
 }

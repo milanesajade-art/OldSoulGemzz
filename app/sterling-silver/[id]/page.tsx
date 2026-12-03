@@ -1,3 +1,4 @@
+import { Masthead, StudioFooter } from "../../editorial";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageVisit, ShopAction } from "../../shop-actions";
@@ -23,16 +24,16 @@ export default async function RingPage({ params }: Props) {
   if (!ring) notFound();
   return <main className="product-page">
     <PageVisit id={id} name={ring.name}/>
-    <header className="product-page-header"><a className="product-brand" href="/"><img src="/old-soul-gem-storefront-logo.png" alt=""/><strong>Old Soul Gem</strong></a><nav><a href="/sterling-silver">All silver rings</a></nav></header>
-    <article className="product-detail"><RingGallery id={id} name={ring.name} original/>
+    <Masthead/>
+    <p className="edit-wrap crumb"><a href="/">Home</a> / <a href="/sterling-silver">925 sterling silver</a> / {ring.name}</p><article className="product-detail"><RingGallery id={id} name={ring.name} original/>
       <div className="product-detail-copy"><p className="eyebrow">925 Sterling Silver</p><h1>{ring.name}</h1><p className="product-detail-lead">{ring.detail}</p>
-      <dl aria-label="Ring details">
+      <details open><summary>Materials &amp; measurements</summary><dl aria-label="Ring details">
         <div><dt>Price</dt><dd>Price on request</dd></div>
         <div><dt>US ring size</dt><dd>Awaiting measurement</dd></div>
         <div><dt>Face dimensions</dt><dd>Awaiting measurement</dd></div>
         <div><dt>Condition</dt><dd>Details to follow</dd></div>
-      </dl>
+      </dl></details>
       <ShopAction id={id} name={ring.name} silver/></div>
     </article>
-  </main>;
+  <section className="edit-wrap edit-section"><h2>Related pieces</h2><a className="edit-cta" href="/sterling-silver">View the collection</a></section><StudioFooter/></main>;
 }
